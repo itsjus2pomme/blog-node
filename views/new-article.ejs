@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<h1>Créer un nouvel article</h1>
+
+<form action="/new" method="post" class="form-article">
+    <div class="form-group">
+        <label for="titre">Titre</label>
+        <input type="text" id="titre" name="titre" required>
+    </div>
+
+    <div class="form-group">
+        <label for="auteur_id">Auteur</label>
+        <select id="auteur_id" name="auteur_id" required>
+            <% auteurs.forEach(auteur => { %>
+                <option value="<%= auteur.id %>"><%= auteur.nom %></option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="categorie_id">Catégorie</label>
+        <select id="categorie_id" name="categorie_id" required>
+            <% categories.forEach(categorie => { %>
+                <option value="<%= categorie.id %>"><%= categorie.nom %></option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Tags</label>
+        <div class="checkbox-group">
+            <% tags.forEach(tag => { %>
+                <label>
+                    <input type="checkbox" name="tags" value="<%= tag.id %>">
+                    <%= tag.nom %>
+                </label>
+            <% }) %>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="contenu">Contenu</label>
+        <textarea id="contenu" name="contenu" rows="10" required></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit">Publier l'article</button>
+</form>
+
+<%- include('partials/footer') %>
