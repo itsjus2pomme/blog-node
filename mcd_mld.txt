@@ -1,0 +1,24 @@
+MCD :
+
+Entités :
+Auteur (id, nom)
+Categorie (id, nom)
+Tag (id, nom)
+Article (id, titre, contenu, created_at)
+Commentaire (id, visiteur, texte, created_at)
+
+Associations :
+Auteur (1,N) ---- Rédiger ---- (1,1) Article
+Categorie (1,N) ---- Classer ---- (1,1) Article
+Article (0,N) ---- Recevoir ---- (1,1) Commentaire
+Article (0,N) ---- Associer ---- (0,N) Tag
+
+
+MLD :
+
+auteurs (id, nom)
+categories (id, nom)
+tags (id, nom)
+articles (id, titre, contenu, created_at, #auteur_id, #categorie_id)
+commentaires (id, visiteur, texte, created_at, #article_id)
+article_tags (#article_id, #tag_id)
