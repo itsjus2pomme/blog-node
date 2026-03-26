@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<article class="article-detail">
+    <h1><%= article.titre %></h1>
+    <div class="meta">
+        <span class="auteur">Par <%= article.auteur_nom %></span>
+        <span class="categorie"> | Catégorie : <%= article.categorie_nom %></span>
+        <span class="date"> | Publié le <%= new Date(article.created_at).toLocaleDateString('fr-FR') %></span>
+    </div>
+    
+    <div class="tags">
+        <% tags.forEach(tag => { %>
+            <span class="badge"><%= tag.nom %></span>
+        <% }) %>
+    </div>
+    
+    <div class="contenu">
+        <p><%= article.contenu %></p>
+    </div>
+</article>
+
+<section class="commentaires-section">
+    <h2>Commentaires</h2>
+    <% if (commentaires.length > 0) { %>
+        <% commentaires.forEach(comment => { %>
+            <div class="commentaire">
+                <strong><%= comment.visiteur %> :</strong>
+                <p><%= comment.texte %></p>
+                <small>Le <%= new Date(comment.created_at).toLocaleDateString('fr-FR') %></small>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>Aucun commentaire pour cet article.</p>
+    <% } %>
+</section>
+
+<a href="/" class="btn-retour">&larr; Retour à l'accueil</a>
+
+<%- include('partials/footer') %>
